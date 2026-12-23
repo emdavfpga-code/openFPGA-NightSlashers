@@ -1,0 +1,19 @@
+Night Slashers arcade core for Analogue Pocket
+Version 1.0.0 (2026-12-23)
+
+Data East arcade board, 1993: ARM CPU, DECO tile
+and sprite chips, HuC6280, YM2151 and two OKI
+sample chips. US version.
+
+Based on rmonic79's Night Slashers MiSTer core.
+Pocket port: EmDav.
+
+License: GPL-3.0 (see LICENSE).
+Source: https://github.com/emdavfpga-code/openFPGA-NightSlashers
+Based on: https://github.com/MiSTer-devel/Arcade-NightSlashers_MiSTer
+
+ROMs are not included. Build nslasheru.rom from your
+own MAME sets; see Assets/nslashers/common/README.txt.
+
+Controls: B Attack, A Jump, X Special, Select Coin,
+Start Start.

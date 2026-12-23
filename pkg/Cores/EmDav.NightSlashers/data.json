@@ -1,0 +1,9 @@
+{
+    "data": {
+        "magic": "APF_VER_1",
+        "data_slots": [
+            { "name": "Game ROM", "id": 1, "required": true, "parameters": "0x108", "extensions": ["rom"], "filename": "nslasheru.rom", "size_exact": 13959168, "address": "0x00000000" },
+            { "name": "Saved scores", "id": 2, "required": false, "parameters": "0x22", "nonvolatile": true, "extensions": ["sav"], "filename": "nslasheru.sav", "size_maximum": "0x100", "address": "0x50000000" }
+        ]
+    }
+}

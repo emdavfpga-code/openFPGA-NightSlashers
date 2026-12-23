@@ -1,0 +1,29 @@
+<misterromdescription>
+  <name>Night Slashers (US Rev 1.2, DE-0395-1 PCB)</name>
+  <setname>nslasheru</setname>
+  <mameversion>0289</mameversion>
+  <year>1993</year>
+  <manufacturer>Data East Corporation</manufacturer>
+  <category>Arcade</category>
+  <!-- Builds Assets/nslashers/common/nslasheru.rom for the EmDav.NightSlashers core on Analogue Pocket.
+       The chips stay encrypted, as dumped: the core decrypts them while loading. -->
+  <rom index="0" zip="nslasher.zip" md5="5d24e4196f8b460d71abab0d96715c5a">
+    <part name="mbh-01.9c" crc="1853dafc"/>
+    <part name="mbh-00.8c" crc="a877f8a3"/>
+    <part name="mbh-08.16e" crc="cdd7f8cb"/>
+    <part name="mbh-09.18e" crc="33fa2121"/>
+    <interleave output="32">
+      <part name="00.f1" crc="944f3329" map="0021"/>
+      <part name="01.f2" crc="ac12d18a" map="2100"/>
+    </interleave>
+    <part name="mbh-10.14l" crc="c4d6b116"/>
+    <part name="mbh-11.16l" crc="0ec40b6b"/>
+    <part name="mbh-06.18c" crc="038c2127"/>
+    <part name="mbh-02.14c" crc="b2f158a1"/>
+    <part name="mbh-03.15c" crc="787787e3"/>
+    <part name="mbh-04.16c" crc="eecfe06d"/>
+    <part name="mbh-05.17c" crc="1d2b7c17"/>
+    <part name="mbh-07.19c" crc="bbd22323"/>
+    <part name="02.l18" crc="5e63bd91"/>
+  </rom>
+</misterromdescription>

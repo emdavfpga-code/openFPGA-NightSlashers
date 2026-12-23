@@ -1,0 +1,57 @@
+name: Package
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the ZIP
+        run: |
+          set -euo pipefail
+          core=pkg/Cores/EmDav.NightSlashers/core.json
+          version=$(jq -r .core.metadata.version "$core")
+          date=$(jq -r .core.metadata.date_release "$core")
+          if [[ "$GITHUB_REF" == refs/tags/* && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "Tag $GITHUB_REF_NAME does not match core.json version $version"; exit 1
+          fi
+          grep -q "$(sha256sum pkg/Cores/EmDav.NightSlashers/bitstream.rbf_r | cut -d' ' -f1)" docs/BUILD.md
+          if find pkg -iname '*.rom' -o -iname '*.bin' -size +200k | grep .; then echo "Unexpected ROM-like file"; exit 1; fi
+          mkdir out
+          (cd pkg && zip -r -X "../out/EmDav.NightSlashers_${version}_${date}.zip" Assets Cores Platforms Tools)
+      - name: Check against Analogue's rules
+        run: npx --yes openfpga-validator@latest check out/*.zip
+      - name: Check against the openFPGA Library
+        run: |
+          git clone -q https://github.com/mattpannella/openfpga-library-skill "$RUNNER_TEMP/skill"
+          git -C "$RUNNER_TEMP/skill" checkout -q 3ff95618f10eb9711f4475a30dea0b41e692cccd
+          python3 "$RUNNER_TEMP/skill/scripts/inventory_check.py" out/*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: out/*.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+          path: out
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" out/*.zip --title "Night Slashers for Analogue Pocket $GITHUB_REF_NAME" --notes-file docs/RELEASE_NOTES.md

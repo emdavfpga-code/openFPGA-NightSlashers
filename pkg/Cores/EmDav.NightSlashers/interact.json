@@ -1,0 +1,23 @@
+{
+    "interact": {
+        "magic": "APF_VER_1",
+        "variables": [
+            { "name": "Screen", "id": 11, "type": "list", "enabled": true, "persist": true, "address": "0x20000000", "defaultval": 0, "mask": "0xFFFFFFF0",
+              "options": [ { "value": 0, "name": "4:3 Arcade" }, { "value": 1, "name": "Full Screen" } ] },
+            { "name": "Difficulty", "id": 12, "type": "list", "enabled": true, "persist": true, "address": "0x20000010", "defaultval": 3, "mask": "0xFFFFFFF0",
+              "options": [ { "value": 0, "name": "Easiest" }, { "value": 1, "name": "Very Easy" }, { "value": 2, "name": "Easy" }, { "value": 3, "name": "Medium" }, { "value": 4, "name": "Medium Hard" }, { "value": 5, "name": "Hard" }, { "value": 6, "name": "Very Hard" }, { "value": 7, "name": "Hardest" } ] },
+            { "name": "Lives", "id": 13, "type": "list", "enabled": true, "persist": true, "address": "0x20000014", "defaultval": 1, "mask": "0xFFFFFFF0",
+              "options": [ { "value": 0, "name": "1" }, { "value": 1, "name": "2" }, { "value": 2, "name": "3" }, { "value": 3, "name": "4" }, { "value": 4, "name": "5" } ] },
+            { "name": "Player Life", "id": 14, "type": "list", "enabled": true, "persist": true, "address": "0x20000018", "defaultval": 0, "mask": "0xFFFFFFF0",
+              "options": [ { "value": 0, "name": "Normal" }, { "value": 1, "name": "Less" }, { "value": 2, "name": "Least" } ] },
+            { "name": "Players", "id": 15, "type": "list", "enabled": true, "persist": true, "address": "0x20000028", "defaultval": 0, "mask": "0xFFFFFFF0",
+              "options": [ { "value": 0, "name": "2P Start" }, { "value": 2, "name": "2P Shot" }, { "value": 3, "name": "3P Shot" } ] },
+            { "name": "Free Play", "id": 16, "type": "check", "enabled": true, "persist": true, "address": "0x2000001C", "defaultval": 0, "value": 1, "value_off": 0, "mask": "0xFFFFFFF0" },
+            { "name": "Demo Sounds", "id": 17, "type": "check", "enabled": true, "persist": true, "address": "0x20000020", "defaultval": 1, "value": 1, "value_off": 0, "mask": "0xFFFFFFF0" },
+            { "name": "Violence", "id": 18, "type": "check", "enabled": true, "persist": true, "address": "0x20000024", "defaultval": 0, "value": 1, "value_off": 0, "mask": "0xFFFFFFF0" },
+            { "name": "Pause in Menu", "id": 19, "type": "check", "enabled": true, "persist": true, "address": "0x20000008", "defaultval": 1, "value": 1, "value_off": 0, "mask": "0xFFFFFFF0" },
+            { "name": "Service Menu", "id": 20, "type": "action", "enabled": true, "address": "0x20000004", "value": 1 },
+            { "name": "Reset Game", "id": 21, "type": "action", "enabled": true, "address": "0x2000000C", "value": 1 }
+        ]
+    }
+}

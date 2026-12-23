@@ -1,0 +1,10 @@
+{
+    "input": {
+        "magic": "APF_VER_1",
+        "controllers": [
+            { "type": "default", "mappings": [ { "id": 0, "name": "Attack", "key": "pad_btn_b" }, { "id": 1, "name": "Jump", "key": "pad_btn_a" }, { "id": 2, "name": "Special", "key": "pad_btn_x" }, { "id": 3, "name": "Start", "key": "pad_btn_start" }, { "id": 4, "name": "Coin", "key": "pad_btn_select" } ] },
+            { "type": "default", "mappings": [ { "id": 0, "name": "Attack", "key": "pad_btn_b" }, { "id": 1, "name": "Jump", "key": "pad_btn_a" }, { "id": 2, "name": "Special", "key": "pad_btn_x" }, { "id": 3, "name": "Start", "key": "pad_btn_start" }, { "id": 4, "name": "Coin", "key": "pad_btn_select" } ] },
+            { "type": "default", "mappings": [ { "id": 0, "name": "Attack", "key": "pad_btn_b" }, { "id": 1, "name": "Jump", "key": "pad_btn_a" }, { "id": 2, "name": "Special", "key": "pad_btn_x" }, { "id": 3, "name": "Start", "key": "pad_btn_start" }, { "id": 4, "name": "Coin", "key": "pad_btn_select" } ] }
+        ]
+    }
+}
